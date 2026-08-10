@@ -23,19 +23,19 @@ public class LoginPage extends BasePage {
   //ACTIONS
 
     public void fillUserName(String userName){
-        //driver.findElement(userNameLocator).sendKeys("dina1234");
         wait.until(ExpectedConditions.visibilityOfElementLocated(userNameLocator)).sendKeys(userName);
+
     }
 
     public void fillPassword(String passWord){
-       // driver.findElement(passWordLocator).sendKeys("123456789");
         wait.until(ExpectedConditions.visibilityOfElementLocated(passWordLocator)).sendKeys(passWord);
+
     }
 
     public void fillForm(String userName, String passWord){
         fillUserName(userName);
         fillPassword(passWord);
-        driver.findElement(loginBtnLocator).click();
+       wait.until(ExpectedConditions.elementToBeClickable(loginBtnLocator)).click();
     }
 
     public Boolean isDashboardDisplayed(){
@@ -45,7 +45,7 @@ public class LoginPage extends BasePage {
     }
     public String getInvalidCredentialsMSG() {
         return
-           // driver.findElement(loginErrorMsgLocator).getText();
+
         wait.until(ExpectedConditions.visibilityOfElementLocated(loginErrorMsgLocator)).getText();
     }
 
